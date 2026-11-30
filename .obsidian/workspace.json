@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 8 - Physical Database Design.md",
+                "file": "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 9 - Normalization.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Week 8 - Physical Database Design"
+              "title": "Week 9 - Normalization"
             }
           }
         ]
@@ -198,13 +198,14 @@
   },
   "active": "846290849b28a7dc",
   "lastOpenFiles": [
+    "Caley.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 8 - Physical Database Design.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 3 - Analyzing Existing Databases.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 2 - The Database Mission.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 7 - Process Review and Extra Notes.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 4 - Defining Tables and Fields.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 5 - Establishing Relationships.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 6 - Business Rules and Views.md",
-    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 8 - Physical Database Design.md",
     "Untitled 1.md",
     "Sault College/F26/CSD318 - PROJECT MANAGEMENT/lectures/Week 8 - Leading, Monitoring & Closing the Project.md",
     "Sault College/F26/CSD318 - PROJECT MANAGEMENT/lectures/Week 7 - Sequencing, the Critical Path & the Project Schedule.md",
@@ -233,7 +234,6 @@
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Course Plan - CSD214.md",
     "Sault College/F26/CSD216 - DATABASES II/Course Plan - CSD216.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 3.2 - Data Structures (Collections).md",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 3.1 - UML Diagrams.md",
     "Pasted image 20260809235031.png",
     "Pasted image 20260809234334.png",
     "Pasted image 20260809234258.png",
