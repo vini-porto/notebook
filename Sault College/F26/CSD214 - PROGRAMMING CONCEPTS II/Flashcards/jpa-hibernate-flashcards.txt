@@ -1,0 +1,66 @@
+#separator:tab
+#html:false
+#tags column:3
+What does an ORM do?	Maps between objects and tables automatically, from a description of how they correspond. You describe the mapping; the ORM writes the SQL and builds the objects.	CSD214 week7 jpa orm
+What is the difference between JPA and Hibernate?	JPA (Jakarta Persistence) is a specification: interfaces, annotations, rules. Hibernate is one implementation (provider) of it.	CSD214 week7 jpa hibernate
+Which package holds the JPA API, and which holds Hibernate?	jakarta.persistence for JPA; org.hibernate for Hibernate.	CSD214 week7 jpa hibernate
+Name two JPA providers other than Hibernate.	EclipseLink and OpenJPA.	CSD214 week7 jpa
+Why do old tutorials import javax.persistence?	It is the same API under its old package name, before the rename to Jakarta Persistence (2019).	CSD214 week7 jpa
+Why does a Hibernate project still need the MySQL driver?	Hibernate uses JDBC underneath to send the SQL it generates.	CSD214 week7 jpa jdbc
+What is a JPA entity?	A class whose objects are stored as rows in a table, marked with @Entity.	CSD214 week7 jpa entity
+What does @DiscriminatorColumn define?	The column that names each row's class (here product_type).	CSD214 week7 jpa inheritance
+What does @DiscriminatorValue("APPAREL") mean?	Rows for this class store APPAREL in the discriminator column.	CSD214 week7 jpa inheritance
+Which JPA inheritance strategy is the default?	SINGLE_TABLE: one table for the whole hierarchy, plus a discriminator column.	CSD214 week7 jpa inheritance
+What is the main cost of SINGLE_TABLE inheritance?	Subclass columns must be nullable, e.g. name can't be NOT NULL because a Ticket row has no name.	CSD214 week7 jpa inheritance
+What is the cost of the JOINED inheritance strategy?	There is one table per class, so every read needs joins.	CSD214 week7 jpa inheritance
+What is the cost of TABLE_PER_CLASS inheritance?	Querying the parent needs a UNION, and the strategy is optional in the spec.	CSD214 week7 jpa inheritance
+How is @MappedSuperclass different from @Entity?	It shares mappings with subclasses but is not an entity: no table and no queries.	CSD214 week7 jpa inheritance
+Why must a JPA entity have a no-argument constructor?	JPA builds the object first, then fills in its fields from the row.	CSD214 week7 jpa entity
+When @Id is on a field, how does JPA access the entity's state?	It reads and writes the fields directly, not through getters and setters.	CSD214 week7 jpa entity
+How do you stop a non-static field from being mapped?	Mark it @Transient. Every other non-static field is mapped by default.	CSD214 week7 jpa entity
+What is a persistence unit?	A named set of entity classes plus settings, declared in META-INF/persistence.xml.	CSD214 week7 jpa config
+What happens if a product class is missing from the class list in persistence.xml?	Hibernate won't know it is an entity.	CSD214 week7 jpa config
+What does hibernate.hbm2ddl.auto=create do at startup?	Drops the tables and creates them again, so all data is lost.	CSD214 week7 jpa config
+What does hibernate.hbm2ddl.auto=update do at startup?	Creates missing tables and columns; never drops anything.	CSD214 week7 jpa config
+Which hbm2ddl.auto values suit production?	validate or none, plus a migration tool.	CSD214 week7 jpa config
+Why does adding a new product type need a reset when using hbm2ddl.auto=update?	update never changes Hibernate's CHECK constraint on product_type.	CSD214 week7 jpa config
+What is the difference between jakarta.persistence.* and hibernate.* settings?	jakarta.persistence.* settings work with any provider; hibernate.* only with Hibernate.	CSD214 week7 jpa config
+How many EntityManagerFactory objects should an application create, and why?	One. It is slow to create: it reads the mappings, checks the schema, and opens connections. It is thread-safe.	CSD214 week7 jpa entitymanager
+How long should an EntityManager live?	One unit of work, then close it. It is cheap and not thread-safe, so never share one.	CSD214 week7 jpa entitymanager
+What is the persistence context?	The set of entity objects an EntityManager is currently tracking.	CSD214 week7 jpa persistence_context
+What does em.persist(entity) do?	Starts tracking a new object; an INSERT runs at commit. Fails if the id already exists.	CSD214 week7 jpa entitymanager
+What does em.merge(entity) return?	A managed copy with the entity's state; it upserts at commit. The object passed in never becomes managed.	CSD214 week7 jpa entitymanager
+What does em.flush() do?	Runs the queued SQL now, inside the current transaction.	CSD214 week7 jpa entitymanager
+In the entity lifecycle, what is a detached object?	A plain object again (e.g. after the EntityManager closed); its changes are not tracked.	CSD214 week7 jpa lifecycle
+What is dirty checking?	At commit, Hibernate compares each managed object with the state it loaded and writes an UPDATE for any change, without a save call.	CSD214 week7 jpa dirty_checking
+Inside one persistence context, what does calling find with the same id twice return?	The same object (the persistence context acts as a first-level cache).	CSD214 week7 jpa persistence_context
+Why are all products returned by JpaProductRepository detached?	Each method opens an EntityManager and closes it before returning.	CSD214 week7 jpa repository
+When does Hibernate actually send SQL to the database?	At flush time: at commit, or before a query that needs the queued changes. Not when merge or persist is called.	CSD214 week7 jpa flush
+How do you see every SQL statement Hibernate sends?	Set hibernate.show_sql to true.	CSD214 week7 jpa
+Why can't two JpaProductRepository.save calls roll back together?	Each method opens its own EntityManager and its own transaction, so the first one is already committed.	CSD214 week7 jpa transactions
+How does Spring (lab 6) make several repository writes one transaction?	@Transactional on the service method sets the boundary; Spring Data repository methods join it.	CSD214 week7 jpa transactions spring
+What is JPQL?	Jakarta Persistence Query Language: like SQL, but over entities and fields (Java names) instead of tables and columns.	CSD214 week7 jpql
+Why are JPQL named parameters like :name safe from SQL injection?	They are bound separately from the query text, like ? in JDBC.	CSD214 week7 jpql security
+Why does "select m from Merchandise m" also return Apparel objects?	JPQL queries are polymorphic, and an Apparel is a Merchandise.	CSD214 week7 jpql polymorphism
+How do you query for exactly one class in a hierarchy in JPQL?	where type(p) = :type, e.g. select p from Product p where type(p) = :type	CSD214 week7 jpql polymorphism
+When would you use a native SQL query instead of JPQL?	For a database-specific feature that JPQL lacks.	CSD214 week7 jpql
+When is the Criteria API a good fit?	For queries built up from optional filters at runtime.	CSD214 week7 jpql
+Why does JpaProductRepository.save use merge instead of persist?	Product ids are UUIDs assigned by our code, so JPA can't tell new from existing by the id. merge checks, then inserts or updates (upsert).	CSD214 week7 jpa repository
+With a @GeneratedValue id, how do you decide between persist and merge?	A null id means new, so persist; otherwise merge.	CSD214 week7 jpa id
+When is an IDENTITY id known?	After the INSERT, because the database sets it.	CSD214 week7 jpa id
+Why does deleteById call find before remove?	remove needs a managed object.	CSD214 week7 jpa repository
+Why does Hibernate fail with sealed entity classes?	To load lazily, it generates a proxy subclass of each entity at startup, and a sealed class only permits the subclasses it lists.	CSD214 week7 jpa proxies
+Why must Product.equals use getProductId() instead of the productId field?	A Hibernate proxy's own fields are empty until it loads; the getter goes through the proxy.	CSD214 week7 jpa proxies equals
+After removing sealing, how does ProductForm keep the compiler's exhaustiveness check?	It uses a switch expression over the ProductType enum, which must cover every constant to compile.	CSD214 week7 java enums
+Which kind of switch must be exhaustive over an enum: statement or expression?	Only a switch expression. A switch statement need not be.	CSD214 week7 java
+What is the SRP concern with JPA annotations in domain classes?	The domain now carries table/column names, depends on jakarta.persistence, and the framework dictates class design.	CSD214 week7 jpa solid
+What is the alternative to mapping with annotations?	An XML mapping file, orm.xml. Most teams accept annotations.	CSD214 week7 jpa
+In a JPA relationship, which side is the owning side?	The side that holds the foreign key; in one-to-many, the many side.	CSD214 week7 jpa relationships
+Where does mappedBy go, and what does it name?	On the non-owning side; it names the owning field (e.g. mappedBy = "order").	CSD214 week7 jpa relationships
+What is the default fetch type for @ManyToOne and for @OneToMany?	@ManyToOne is eager; @OneToMany is lazy.	CSD214 week7 jpa relationships
+What does orphanRemoval = true do?	A child removed from the collection is deleted from the database, not just unlinked.	CSD214 week7 jpa relationships
+What does cascade do in a relationship mapping?	An operation on the parent (e.g. PERSIST, REMOVE, ALL) also applies to its children.	CSD214 week7 jpa relationships
+What is the N+1 problem?	Loading N rows and touching a lazy relation on each runs N extra queries: 100 order lines then each product = 101 queries.	CSD214 week7 jpa lazy_loading
+When is LazyInitializationException thrown?	When a lazy field is touched after the EntityManager has closed.	CSD214 week7 jpa lazy_loading
+What does @Embeddable mark?	A value object stored in its owner's table, e.g. an Address.	CSD214 week7 jpa
+What surprises does JPA/Hibernate have that JDBC doesn't?	Lazy loading, flush timing, and proxies.	CSD214 week7 jpa jdbc
