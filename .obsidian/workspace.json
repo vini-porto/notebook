@@ -80,7 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 313.4765625
+    "width": 269.765625
   },
   "right": {
     "id": "25633665bbc170a3",
@@ -196,7 +196,7 @@
       "obsidian-to-anki-plugin:Obsidian_to_Anki - Scan Vault": false
     }
   },
-  "active": "846290849b28a7dc",
+  "active": "315c83aaff31e835",
   "lastOpenFiles": [
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 9 - Normalization.md",
     "Caley.md",
