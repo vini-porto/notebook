@@ -1,0 +1,59 @@
+#separator:tab
+#html:false
+#tags column:3
+In one sentence, what does the Spring Framework do for an application?	It creates your objects (beans) and connects them for you, so you no longer call new for them in Main.	CSD214 week8 spring beans
+What does Spring Boot add on top of Spring?	It looks at the libraries in pom.xml and configures each one, runs its own web server (Tomcat) inside the app, and reads settings from application.properties.	CSD214 week8 spring_boot
+Spring Boot finds the MySQL driver in pom.xml. What does it set up?	A connection pool.	CSD214 week8 spring_boot
+Spring Boot finds Spring Security in pom.xml. What happens?	It adds a login page and locks every URL.	CSD214 week8 spring_boot spring_security
+Which Spring project maps HTTP requests to Java methods?	Spring MVC (you see @GetMapping, @PostMapping).	CSD214 week8 spring_mvc
+What is a Spring bean?	An object that Spring creates, keeps and hands out.	CSD214 week8 beans
+Why must a Spring bean hold no per-user state?	There is only one bean per app by default, so every user's request shares the same object.	CSD214 week8 beans
+What are the three places Spring beans come from?	Classes with annotations like @Service/@Controller (Spring calls the constructor); interfaces extending JpaRepository (Spring generates a class); @Bean methods in a @Configuration class (Spring calls them and keeps the result).	CSD214 week8 beans
+What does @SpringBootApplication scan?	The package of the annotated class and every package below it.	CSD214 week8 spring_boot
+In the Spring app, what is the composition root?	Spring itself. In lab 5 it was Main, which built every object by hand.	CSD214 week8 composition_root
+How does Spring perform constructor injection?	It reads the constructor's parameter types, finds a bean of each type, and calls the constructor. One constructor needs no annotation, and the fields can stay final.	CSD214 week8 dependency_injection
+In the feature-organized bookstore, why can't code in the cart package use ProductRepository?	Repositories are package-private, so other features reach product only through ProductService. The compiler enforces the layering.	CSD214 week8 architecture
+Does HTTP remember the previous request?	No. Each request stands alone.	CSD214 week8 http
+What does a 302 response mean, and which header goes with it?	"Go here instead"; the Location header gives the new URL.	CSD214 week8 http
+In order, which parts does a request pass through in the Spring MVC bookstore?	Security filters, DispatcherServlet, controller, service, repository; then the controller's view name is rendered by Thymeleaf into HTML.	CSD214 week8 spring_mvc
+What is a servlet filter, and why does Spring Security use filters?	A filter wraps a servlet, sees the request first and can stop it. Spring Security is a chain of filters, so it can refuse a request before our code runs.	CSD214 week8 servlets spring_security
+What is DispatcherServlet?	The single servlet Spring MVC registers for every URL (the front controller). It finds the matching controller method, fills its parameters, calls it, and turns the result into a response.	CSD214 week8 spring_mvc
+What does DispatcherServlet do if no controller method matches the request?	It responds with 404.	CSD214 week8 spring_mvc
+Where do @PathVariable, @RequestParam and Principal get their values?	@PathVariable from the path, @RequestParam from the form, Principal is the logged-in user.	CSD214 week8 spring_mvc
+Why must the username come from Principal and never from the request?	Anything in the request can be typed by the user, so they could pretend to be someone else. Principal comes from the login.	CSD214 week8 spring_mvc security
+What is a "thin controller"?	A controller that only translates: HTTP in, a service call, HTTP out. Rules and SQL live in the service and repository.	CSD214 week8 spring_mvc
+How does an OutOfStockException in the service become a message on the cart page?	An @ExceptionHandler(OutOfStockException.class) in CartController adds a flash "error" attribute and returns "redirect:/cart".	CSD214 week8 exceptions
+What does @ResponseStatus(HttpStatus.NOT_FOUND) on NotFoundException do?	When any service throws NotFoundException, the user gets a 404 page.	CSD214 week8 exceptions
+What does a Spring Data JpaRepository<Product, Long> already give you?	save, findById, findAll, delete, count, existsById and more. Spring generates the implementation at startup using an EntityManager.	CSD214 week8 spring_data
+What does findById return in Spring Data, and why?	Optional<T>, so the service decides what "missing" means.	CSD214 week8 spring_data
+What is a derived query?	A repository method whose name Spring reads to write the JPQL, e.g. findByUserUsernameAndProductId.	CSD214 week8 derived_queries
+In findByUserUsernameAndProductId, what is UserUsername?	A property path: cartItem.user.username, which means a join to the app_user table.	CSD214 week8 derived_queries
+When do you find out about a misspelled property in a derived query?	At startup: the app stops, with the property name in the error.	CSD214 week8 derived_queries
+When a derived query name gets too long to read, what can you use instead?	@Query, writing the JPQL yourself.	CSD214 week8 derived_queries
+What does @Transactional on a service method do?	Puts one transaction around the whole method; every repository call joins it, and an exception rolls everything back (all-or-nothing).	CSD214 week8 transactions
+Why can checkout change a product's stock without calling save()?	The product is a managed entity inside the transaction, so the changed stock is saved at commit.	CSD214 week8 transactions jpa
+Name one thing ddl-auto=update cannot do.	Drop, rename or change columns (a removed field's column stays forever; a CHECK constraint never learns new types). It also records nothing about what changed or when.	CSD214 week8 flyway
+With Flyway in place, what is ddl-auto set to, and what does Hibernate do?	validate: Flyway creates the tables, Hibernate only checks that the entities match them.	CSD214 week8 flyway
+What is the file naming pattern for a Flyway migration?	V<version>__<description>.sql, e.g. V2__add_merchandise.sql (two underscores).	CSD214 week8 flyway
+Where does Flyway record which scripts have run?	In the flyway_schema_history table, with a checksum for each script.	CSD214 week8 flyway
+How do you change the schema with Flyway?	Add the next migration script. Never edit one that has already been applied.	CSD214 week8 flyway
+The app won't start with "checksum mismatch". What caused it and what is the fix?	An applied script was edited. Undo the edit and put the change in a new script.	CSD214 week8 flyway troubleshooting
+Why are new product columns like apparel_size added without NOT NULL?	Every product type shares the product table, and other types' rows leave these columns empty.	CSD214 week8 flyway
+What does the reset profile do, and where is it allowed?	Drops everything and reruns every SQL script, deleting all the data. Fine on your machine, never in production.	CSD214 week8 flyway
+In a Spring MVC controller, what is the model?	A map of named values that the template can read.	CSD214 week8 spring_mvc thymeleaf
+A controller returns "product/list". Which file is rendered?	src/main/resources/templates/product/list.html	CSD214 week8 thymeleaf
+What is the difference between returning "product/list" and "redirect:/products"?	The first is a view name that Thymeleaf renders. The second is not a view: it sends a 302 to /products.	CSD214 week8 spring_mvc
+What do th:each, th:if and th:text do in Thymeleaf?	th:each loops, th:if shows or hides, th:text replaces the element's content.	CSD214 week8 thymeleaf
+In Thymeleaf, what is the difference between ${...} and @{...}?	${...} reads from the model (product.name calls getName()); @{...} builds a URL.	CSD214 week8 thymeleaf
+Why does the bookstore use th:text and never th:utext?	th:text escapes <, >, & and quotes, so user data is shown as text. th:utext sends it raw, so a <script> would run in every visitor's browser (XSS).	CSD214 week8 thymeleaf xss
+What is cross-site scripting (XSS)?	Data shown as HTML runs as code, in every visitor's browser.	CSD214 week8 xss security
+What is a Thymeleaf fragment, and how is it included?	A named piece of a template (th:fragment); th:replace pulls it in.	CSD214 week8 thymeleaf
+What does th:field="*{title}" do when the page renders and when the form is posted?	On render, it sets the input's name and value from getTitle(). On POST, Spring sees title=Dune and calls setTitle("Dune").	CSD214 week8 forms binding
+How do @Valid, BindingResult and th:errors work together?	@Valid checks the validation annotations, failures go into BindingResult, and th:errors shows each error beside its field.	CSD214 week8 bean_validation
+What is Post/Redirect/Get?	After a successful POST, answer with a redirect (302) instead of a page, so a refresh repeats the harmless GET, not the purchase.	CSD214 week8 post_redirect_get
+What is a flash attribute?	A value that survives exactly one redirect, e.g. the "Added to your cart" message.	CSD214 week8 post_redirect_get
+When should a POST not end with a redirect?	When the form has validation errors: show the form again directly, with the errors.	CSD214 week8 post_redirect_get bean_validation
+What does @SpringBootTest do?	Starts the whole app for a test: every bean, every filter.	CSD214 week8 testing
+What is MockMvc for?	Sending requests to the app in a test without a real server or browser.	CSD214 week8 testing
+What does the test profile change in Lab 6?	It swaps MySQL for H2 in memory, and Flyway runs the real migrations on it (a fake database).	CSD214 week8 testing
+Lab 6 uses Spring Boot 4. What replaced javax.persistence, WebSecurityConfigurerAdapter and antMatchers?	jakarta.persistence, a SecurityFilterChain bean, and requestMatchers(...).	CSD214 week8 spring_boot versions

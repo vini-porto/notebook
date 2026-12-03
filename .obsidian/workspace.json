@@ -71,7 +71,10 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
@@ -198,6 +201,10 @@
   },
   "active": "315c83aaff31e835",
   "lastOpenFiles": [
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/spring-boot-spring-mvc-flashcards.txt",
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/spring-boot-spring-mvc-flashcards.txt.tmp.25976.07715570c5bf",
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 8 - Spring Boot and Spring MVC.md",
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 8 - Spring Boot and Spring MVC.md.tmp.25976.21510eee4664",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 9 - Normalization.md",
     "Caley.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 8 - Physical Database Design.md",
@@ -223,8 +230,6 @@
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 6 - JDBC.md.tmp.11436.7dc53af1c238",
     "Sault College/W26/Winter 2026/Emerging Technology - CSD125/1 - Agentic AI & TuringBots.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 4 - Testing and Dependency Injection.md",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/repository-pattern-flashcards.txt",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/repository-pattern-flashcards.txt.tmp.7790.c76ade5263c7",
     "Sault College/F26/CSD318 - PROJECT MANAGEMENT/lectures/Week 6 - Vendors, RFPs, Estimating & Budgeting.md",
     "Templates/bloco-estudo.md",
     "Sault College/F26/CSD216 - DATABASES II/Erros - CSD216.md",
@@ -232,8 +237,6 @@
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Erros - CSD214.md",
     "Sault College/F26/Plano de Estudos F26.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Course Plan - CSD217.md",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Course Plan - CSD214.md",
-    "Sault College/F26/CSD216 - DATABASES II/Course Plan - CSD216.md",
     "Pasted image 20260809235031.png",
     "Pasted image 20260809234334.png",
     "Pasted image 20260809234258.png",
