@@ -1,0 +1,28 @@
+#separator:tab
+#html:false
+#tags column:3
+What is absolute poverty?	Failure to meet the basic needs of life, such as clean water, food and shelter.	GEN100 week-09 global-citizenship
+What is relative poverty?	The inability to secure the goods and services needed to live a life equal to the working class.	GEN100 week-09 global-citizenship
+What is the difference between income and wealth?	Income is new money received in a time period (usually a year); wealth is total net worth (assets minus liabilities).	GEN100 week-09 global-citizenship
+Why do few Canadians experience absolute poverty?	Because of Canada's social safety net (education, housing, healthcare, EI, welfare).	GEN100 week-09 global-citizenship
+How does Canada's poverty line define a family in poverty?	A family that can't afford food, clothing, transportation, shelter and other expenses compared to a reference family, adjusted for community and family size.	GEN100 week-09 global-citizenship
+What was LICO's threshold for low income?	Spending 63% or more of gross income on necessities (food, shelter, clothing).	GEN100 week-09 global-citizenship
+Until what year did Canada measure poverty using LICO?	2019.	GEN100 week-09 global-citizenship
+What is socioeconomic status (SES)?	A measure of one's relative location in the stratified structure of society, based on access to money, power, knowledge, prestige and social connections.	GEN100 week-09 global-citizenship
+What is a quintile?	One of five 20% blocks of the population, used to measure inequality.	GEN100 week-09 global-citizenship
+What is income inequality?	A measure of income distribution that highlights the gap between those making the most and those making the least.	GEN100 week-09 global-citizenship
+Why does the way we measure poverty matter for policy?	Less measured poverty means less perceived poverty, which leads to fewer social programs and less government action.	GEN100 week-09 global-citizenship
+Among developed nations, where does Canada rank in per capita homelessness?	2nd, behind only the United States.	GEN100 week-09 global-citizenship
+Name three reasons homelessness has increased in Canada.	Lack of affordable housing, deinstitutionalization of the mentally ill (1960s-70s), and the poorest of the poor being unable to access services.	GEN100 week-09 global-citizenship
+What is the most obvious predictor of poverty?	Work status.	GEN100 week-09 global-citizenship
+Which age group is most likely to live in poverty in Canada?	Teens and people in their early 20s.	GEN100 week-09 global-citizenship
+What is the feminization of poverty?	Because of women's socio-economic disadvantages, most of the poor are women; a global phenomenon.	GEN100 week-09 global-citizenship
+What are "pink collar" jobs?	Jobs traditionally held by women, such as childcare, clerical work and clothing production, with less status and lower pay.	GEN100 week-09 global-citizenship
+What is colonialism?	The establishment and maintenance of political, economic and legal domination over a separate, foreign society.	GEN100 week-09 global-citizenship
+What is imperialism?	A state policy or practice of extending power and dominion, especially by taking territory or gaining political and economic control of other areas.	GEN100 week-09 global-citizenship
+What is initial advantage?	The wealth and power gained by countries that industrialized first.	GEN100 week-09 global-citizenship
+What is the semiperiphery in world systems theory?	Countries exploited for raw materials that also exploit other countries (e.g., Canada).	GEN100 week-09 global-citizenship
+What is decolonization?	The process by which colonies become independent of the colonizing country; the return of sovereignty to the original inhabitants.	GEN100 week-09 global-citizenship
+What is neocolonialism?	Control of less-developed countries by developed countries through indirect means such as transnational corporations, foreign aid and IGOs.	GEN100 week-09 global-citizenship
+Why are the World Bank and IMF accused of neocolonialism?	Their loans come with conditions that favour the interests they represent but harm borrowing countries' economies.	GEN100 week-09 global-citizenship
+What share of world population and wealth does the Global South have?	79% of the population but only 31% of global wealth (Oxfam, 2024).	GEN100 week-09 global-citizenship
