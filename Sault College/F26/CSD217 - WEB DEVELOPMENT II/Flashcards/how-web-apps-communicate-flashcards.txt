@@ -1,0 +1,61 @@
+#separator:tab
+#html:false
+#tags column:3
+What does DNS do in the journey of a request?	Turns a host name (e.g. stocks.example.com) into an IP address, as a separate lookup before the connection.	CSD217 web-communication
+In the layer stack, what problem does IP solve?	Addresses and routing: getting packets to the right machine.	CSD217 web-communication
+In the layer stack, what problem does TLS solve?	Encryption, integrity, and server identity.	CSD217 web-communication
+Which layer does your Express code see?	Only HTTP; the layers below are hidden from it.	CSD217 web-communication
+What does HTTP/3 swap TCP for?	QUIC, which runs over UDP.	CSD217 web-communication
+Which TCP/IP layer covers OSI layers 5, 6 and 7?	The Application layer.	CSD217 web-communication
+What does 127.0.0.1 mean?	The loopback address: this machine (localhost).	CSD217 web-communication
+Why is IP called "best effort"?	Packets can be lost, duplicated, or arrive out of order; IP makes no promises.	CSD217 web-communication
+What does a port identify?	One program on a machine (a number from 0 to 65535).	CSD217 web-communication
+What is a socket?	One endpoint of a connection: IP address + port.	CSD217 web-communication
+How can one server port hold thousands of connections?	A connection is identified by both endpoints, and each client has a different IP and port pair.	CSD217 web-communication
+What does the error EADDRINUSE mean, and what is the usual cause?	Another program is already listening on that port; often your own server still running in another terminal.	CSD217 web-communication
+What are the three messages of the TCP handshake?	SYN, SYN-ACK, ACK.	CSD217 web-communication
+What does TCP add on top of IP?	A connection, reliable delivery (lost data is resent), ordering, and flow/congestion control.	CSD217 web-communication
+When is UDP a better fit than TCP?	For data that is useless if late, like video call frames, games, or DNS lookups.	CSD217 web-communication
+Why must every protocol on TCP mark where a message ends?	TCP delivers a stream of bytes and doesn't keep message boundaries.	CSD217 web-communication
+How do HTTP, SSE and WebSockets each mark the end of a message?	HTTP: Content-Length header. SSE: a blank line. WebSockets: frames with a length.	CSD217 web-communication
+What are the parts of an HTTP request line?	Method, path (with optional ?query), and HTTP version.	CSD217 web-communication
+What ends the headers in an HTTP message?	A blank line.	CSD217 web-communication
+What are the parts of an HTTP response status line?	Version, status code, reason phrase (e.g. HTTP/1.1 200 OK).	CSD217 web-communication
+What does it mean for an HTTP method to be safe?	It changes nothing, so browsers may prefetch and cache it (e.g. GET).	CSD217 web-communication
+What does it mean for an HTTP method to be idempotent?	Doing it twice has the same effect as once, so it's safe to retry (GET, PUT, DELETE).	CSD217 web-communication
+Why is POST not idempotent?	Each POST creates something new: POST /orders twice makes two orders.	CSD217 web-communication
+What is the difference between 401 and 403?	401: who are you? (not authenticated). 403: we know you, but no (not allowed).	CSD217 web-communication
+What does the 4xx class of status codes mean, compared with 5xx?	4xx is a client error; 5xx is a server error.	CSD217 web-communication
+What is the difference between the Content-Type and Accept headers?	Content-Type says how to read this message's body; Accept says what formats the client wants back.	CSD217 web-communication
+Why shouldn't a server trust request headers blindly?	The client controls every header it sends.	CSD217 web-communication
+What does "HTTP is stateless" mean, and how do apps still remember users?	Each request stands alone; apps remember users with cookies, tokens and a database.	CSD217 web-communication
+In curl -v output, what do *, > and < mean?	* is connection info, > is what was sent, < is what came back.	CSD217 web-communication
+What does res.json() do in Express?	Serializes the data to JSON and sets the Content-Type header.	CSD217 web-communication
+In Express, where does the value of :symbol in '/prices/:symbol' end up?	In req.params.symbol.	CSD217 web-communication
+Why use return before res.status(404).json(...) in a handler?	To stop the handler; sending a second response would throw.	CSD217 web-communication
+When does express.json() parse a request body?	Only when the request's Content-Type is JSON.	CSD217 web-communication
+What do curl's -X, -H, -d and -i flags do?	-X sets the method, -H adds a header, -d sends a body, -i shows the status line and headers.	CSD217 web-communication
+When does fetch reject, and what happens on a 404 or 500?	It rejects only when there's no response at all; a 404 or 500 resolves, so check response.ok or response.status.	CSD217 web-communication
+What is HTTPS?	HTTP sent inside a TLS connection; same methods, headers and status codes, default port 443.	CSD217 web-communication
+What three guarantees does TLS give?	Confidentiality, integrity, and authentication of the server via a certificate.	CSD217 web-communication
+What does TLS NOT prove?	That the site is honest or its code is safe, or who the user is.	CSD217 web-communication
+In the TLS handshake, what is public-key cryptography used for, and what carries the data?	Public-key crypto authenticates and agrees on keys; fast symmetric encryption carries the data.	CSD217 web-communication
+What does a certificate bind together?	A public key and a domain name.	CSD217 web-communication
+What four things does a browser check on a certificate?	Validity period, that it covers this host name, that it chains to a trusted CA, and that it isn't revoked.	CSD217 web-communication
+What does it mean that a reverse proxy "terminates TLS"?	It decrypts HTTPS from the browser and forwards plain HTTP to the app over a private network.	CSD217 web-communication
+What does app.set('trust proxy', 'loopback') do in Express?	Makes Express read the real client address from X-Forwarded-For, trusting only the local proxy.	CSD217 web-communication
+Why can't plain HTTP push a price update to the browser?	HTTP is request/response: the server can't speak first.	CSD217 web-communication
+What are the main costs of polling?	Delayed updates, many wasted requests, and headers sent every time; load grows with clients x rate.	CSD217 web-communication
+How does long polling work?	The server holds the request until something changes (or a timeout), and the client sends the next request immediately.	CSD217 web-communication
+What Content-Type does an SSE response use?	text/event-stream.	CSD217 web-communication
+What do the event:, data: and id: fields do in an SSE stream?	event: names the event, data: carries the text payload, id: lets a reconnecting client say where it left off.	CSD217 web-communication
+Why does an SSE handler never call res.end()?	The response must stay open so the server can keep writing events to it.	CSD217 web-communication
+What type is event.data in an EventSource listener?	Always a string; parse it yourself with JSON.parse.	CSD217 web-communication
+How do you authenticate an EventSource connection?	With cookies, because EventSource can't set custom headers.	CSD217 web-communication
+Why can six tabs of one SSE page block other requests over HTTP/1.1?	Browsers allow about 6 connections per host, and each SSE stream holds one open.	CSD217 web-communication
+How does a WebSocket connection start?	As an HTTP GET with Upgrade: websocket; the server replies 101 Switching Protocols.	CSD217 web-communication
+What is the difference between ws:// and wss://?	ws:// is plain; wss:// runs over TLS and is required on HTTPS pages.	CSD217 web-communication
+Why is a WebSocket called "a channel, not a protocol"?	It carries messages but gives them no meaning; you design the message types (the contract).	CSD217 web-communication
+Which reconnects automatically: EventSource or WebSocket?	EventSource; with WebSocket, reconnection is your code.	CSD217 web-communication
+What three things should you base a choice of real-time technique on?	Direction, latency, and complexity, not what's newest.	CSD217 web-communication
+What did HTTP/2 change compared with HTTP/1.1?	Binary frames, and many requests share one connection (which also removes SSE's six-connection limit).	CSD217 web-communication

@@ -1,0 +1,46 @@
+#separator:tab
+#html:false
+#tags column:3
+What does data modelling define?	How data is structured, stored, and related in an application.	CSD217 data-modelling
+In data modelling, what is an entity?	An object or concept in your system, e.g. a User or a Post.	CSD217 data-modelling
+In data modelling, what are attributes?	The properties that describe an entity, e.g. a User's name, email, and password.	CSD217 data-modelling
+What are the three kinds of entity relationships?	One-to-one, one-to-many, and many-to-many.	CSD217 data-modelling
+Users and posts: what kind of relationship, and why?	One-to-many: a user can have many posts, and each post belongs to exactly one user.	CSD217 data-modelling
+In the lecture's post object, what is the userId field for?	It stores the id of the user who owns the post, linking the post to its user (a foreign key).	CSD217 data-modelling
+What is the goal of normalization?	To reduce redundancy by separating data, so each fact is stored once.	CSD217 data-modelling
+What is the goal of denormalization?	To speed up reads by combining related data together (e.g. posts stored inside the user).	CSD217 data-modelling
+Why are updates harder in denormalized data?	The same data is copied in several places, so every copy must be updated or the data disagrees with itself.	CSD217 data-modelling
+What is the Backend-for-Frontend (BFF) pattern?	Extreme denormalization: one big JSON document that gives the UI all the data it needs in a single request.	CSD217 data-modelling
+Give two advantages of a Backend-for-Frontend response.	Only one round trip to the server, and lower latency (at the cost of a larger payload).	CSD217 data-modelling
+Give three disadvantages of a Backend-for-Frontend response.	Not very cacheable, it can get very large, and it is hard to update a single resource inside it.	CSD217 data-modelling
+Who coined the term REST, and where?	Roy Fielding, in his PhD dissertation "Architectural Styles and the Design of Network-based Software Architectures".	CSD217 rest-api
+What does /users represent compared with /users/:id?	/users is the collection of all users; /users/:id is one specific user.	CSD217 rest-api
+Which method and endpoint create a new user?	POST /users	CSD217 rest-api
+Which method and endpoint update user 5?	PUT /users/5	CSD217 rest-api
+Which method and endpoint remove user 5?	DELETE /users/5	CSD217 rest-api
+What does the REST principle of statelessness mean?	Each request must contain all the information the server needs; no session data persists on the server between requests.	CSD217 rest-api
+Why is /getUsers a poor REST endpoint name?	REST endpoints should be plural nouns (/users); the HTTP method (GET) already provides the verb.	CSD217 rest-api
+Which status code means a resource was created?	201 Created	CSD217 rest-api status-codes
+Which status code means the client sent invalid data?	400 Bad Request	CSD217 rest-api status-codes
+Which status code means the requested resource does not exist?	404 Not Found	CSD217 rest-api status-codes
+Which status code means something broke on the server?	500 Internal Server Error	CSD217 rest-api status-codes
+Which status code does the lecture's delete route send, and what does it mean?	204 No Content: the request worked and there is nothing to send back.	CSD217 rest-api status-codes
+What does app.use(express.json()) do?	Adds middleware that parses JSON request bodies and puts the result in req.body.	CSD217 express
+Which Express middleware parses bodies like name=alice&age=41?	express.urlencoded()	CSD217 express
+In Express, where do you find the :id from /users/:id?	req.params.id	CSD217 express
+In Express, where do you find ?search=Al&page=2?	req.query (values arrive as strings).	CSD217 express
+How do you get page N of a list with pageSize items using slice?	list.slice((N - 1) * pageSize, N * pageSize)	CSD217 express
+Which string method checks for a substring in JavaScript (the slide wrongly uses .contains)?	.includes()	CSD217 express
+What is Zod?	A JavaScript validation library for defining and validating data schemas, used to check that API inputs meet required formats and constraints.	CSD217 zod
+In Zod, are object fields required or optional by default?	Required. Add .optional() to make a field optional.	CSD217 zod
+What does z.strictObject do with unknown extra fields?	Rejects them (validation fails).	CSD217 zod
+Which Zod schema accepts a whole number from 18 through 120?	z.int().min(18).max(120)	CSD217 zod
+Which Zod schema accepts exactly 'email' or 'phone'?	z.enum(['email', 'phone'])	CSD217 zod
+How do you give a Zod rule a custom error message?	Pass it as the 2nd argument, e.g. .min(12, 'Use at least 12 characters.')	CSD217 zod
+What does schema.safeParse(data) return?	An object with success: true and data, or success: false and error (with error.issues).	CSD217 zod
+How does schema.parse differ from schema.safeParse on invalid data?	parse throws a ZodError; safeParse never throws and returns success: false instead.	CSD217 zod
+After a successful safeParse, which value should you save?	result.data, the validated data (not the raw req.body).	CSD217 zod
+How does a Zod union decide which schema matches?	It tries the schemas in order and accepts the first match.	CSD217 zod
+What is the discriminator in a Zod discriminated union?	The shared field whose value tells Zod which object schema applies (e.g. method in the delivery example).	CSD217 zod
+Why does delivery.parse({ method: 'ship' }) fail in the lecture?	When method is 'ship', the schema requires an address field, which is missing.	CSD217 zod
+In a Zod-validated Express POST route, what do you send when validation fails?	return res.status(400).send(result.error.issues)	CSD217 zod express

@@ -1,0 +1,36 @@
+#separator:tab
+#html:false
+#tags column:3
+What is CSRF (Cross-Site Request Forgery)?	An attack that forces a user to execute unwanted actions on a web app where they are already authenticated.	CSD217 csrf
+What trust does a CSRF attack exploit?	The trust a web application has in an authenticated user's browser session (its session cookie).	CSD217 csrf
+Why does the forged request in a CSRF attack carry the victim's session?	The browser automatically attaches the site's session cookie to any request sent to that site, even one started by another page.	CSD217 csrf cookies
+In the Alicia example, why did the bank process the forged transfer without asking?	The request had a valid session cookie, so the bank assumed Alicia initiated it.	CSD217 csrf
+Per the slides, the CSRF attack succeeds because the bank trusted the browser's session instead of what?	The user's intent.	CSD217 csrf
+How can a single <img> tag perform a CSRF attack?	Its src points to a GET URL that performs an action (e.g. /transfer?amount=1000&to=attacker); loading the "image" sends the request with the victim's cookie.	CSD217 csrf
+What rule about GET requests does the lecture stress?	Never make changes or take actions from a GET request; GET is only for reading.	CSD217 csrf http
+Does changing an action route from GET to POST fully stop CSRF?	No. An attacker page can still auto-submit a hidden POST form; you still need CSRF tokens or SameSite cookies.	CSD217 csrf
+What three CSRF defenses does the prevention overview list?	Anti-CSRF tokens, SameSite cookies, and confirmation prompts.	CSD217 csrf
+Why can't an attacker's page include the correct CSRF token?	The token is random, tied to the user's session, and only appears on the real site's pages, which the attacker's site cannot read.	CSD217 csrf csrf-token
+What are the two ways the slides say to send a CSRF token to the server?	As a body parameter (e.g. a hidden input named csrf_token) or as a request header.	CSD217 csrf csrf-token
+What does credentials: 'include' do in a fetch call?	Makes the browser send cookies with the request (needed for cookie-based sessions and tokens).	CSD217 csrf fetch
+Who decides the name of the CSRF header, such as X-CSRF-Token?	The backend; it is whatever header name the server reads.	CSD217 csrf csrf-token
+What is XSS (Cross-Site Scripting)?	An attack where malicious scripts are injected into webpages viewed by other users.	CSD217 xss
+When does reflected XSS happen?	When user input from the request is immediately returned in the response without proper output encoding.	CSD217 xss
+When does stored XSS happen?	When an attacker's input is saved to a database and later shown to other users without being sanitized on save or on render.	CSD217 xss
+Why is stored XSS usually worse than reflected XSS?	The script runs for every user who views the page; nobody has to be tricked into clicking a special link.	CSD217 xss
+What makes DOM-based XSS different from the other two types?	Client-side JavaScript puts untrusted data (e.g. location.hash) into the page, so the malicious HTML never comes from the server's response.	CSD217 xss dom
+Which DOM property made the lecture's DOM XSS example dangerous?	innerHTML, because it parses the string as HTML.	CSD217 xss dom
+What should you use instead of innerHTML to show untrusted text?	textContent, which never parses HTML.	CSD217 xss dom
+What does the escape-html package turn < and > into?	&lt; and &gt;, so the browser displays them as text instead of treating them as tags.	CSD217 xss escaping
+What is the slides' rule for user-provided input and XSS?	Clean it before you store it, or before you render it.	CSD217 xss
+What is SQL injection?	An attack where attacker-controlled input modifies database queries.	CSD217 sql-injection
+Name the four SQL injection risks from the slides.	Data theft, modification or loss of data, privilege escalation, and full system compromise.	CSD217 sql-injection
+In the payload ' OR 1 = 1; --, what does OR 1 = 1 do?	It is always true, so the WHERE clause matches every row.	CSD217 sql-injection
+In a SQL injection payload, what does -- do?	Starts a SQL comment, so the rest of the original query (like a closing quote or password check) is ignored.	CSD217 sql-injection
+What does the xkcd "Bobby Tables" comic illustrate?	SQL injection: a student's name, Robert'); DROP TABLE Students;--, deletes the school's Students table.	CSD217 sql-injection
+How does a parameterized query (db.prepare with ?) prevent SQL injection?	The SQL and the values are sent separately, so the input is always treated as data and never as SQL code.	CSD217 sql-injection
+Why is sql`SELECT ... ${username}` from the postgres library safe while a plain template string is not?	The sql tag receives the values separately and sends them as query parameters instead of pasting them into the SQL text.	CSD217 sql-injection postgres
+How does an ORM like Prisma help against SQL injection?	It builds parameterized queries for you from JavaScript objects, so input is treated as data.	CSD217 sql-injection orm
+How does the principle of least privilege reduce SQL injection damage?	The app's database account only has the permissions it needs, so injected commands like DROP TABLE are refused.	CSD217 sql-injection
+What four layers make up the slides' combined defense strategy?	Input validation, sanitization, session protection, and secure coding frameworks.	CSD217 security
+Summarize CSRF, XSS and SQL injection in one phrase each.	CSRF forces actions, XSS injects scripts, SQL injection manipulates queries.	CSD217 security

@@ -1,0 +1,39 @@
+#separator:tab
+#html:false
+#tags column:3
+What question does authentication answer?	"Who are you?" It is the process of proving identity.	CSD217 authentication
+What question does authorization answer?	"What can you do?" It decides what an authenticated user is allowed to do.	CSD217 authorization
+What is usually the result of a successful authentication?	A credential, such as a session token or a JWT.	CSD217 authentication
+Which comes first: authentication or authorization?	Authentication. The server must know who you are before deciding what you can do.	CSD217 authentication authorization
+Name two authorization strategies mentioned in the lecture.	RBAC (Role-Based Access Control) and ABAC (Attribute-Based Access Control).	CSD217 authorization
+How does credential-based authentication work?	It compares the credentials the user provides with a database record; if they match, the user gets access.	CSD217 authentication
+What are the steps of the typical authorization flow?	Token carries claims/roles, server extracts claims, server checks them against the resource rule, then allows or denies.	CSD217 authorization
+What is an Identity Provider (IDP)?	A service that authenticates users and issues tokens (e.g. Google, GitHub, Auth0, Azure AD).	CSD217 idp
+In Passport, what does serializeUser decide?	What gets stored in the session; in the lecture, only user.id.	CSD217 idp passport
+What does the callbackURL do in a Passport Google strategy?	It is where Google redirects the user after they log in.	CSD217 idp passport
+Why should passwords be hashed with a slow function like bcrypt?	A slow hash makes each guess expensive, so an attacker with a stolen database can try far fewer passwords.	CSD217 bcrypt passwords
+Why does every password get its own unique salt?	So that two users with the same password end up with different hashes.	CSD217 bcrypt passwords
+Why is reversible encryption a bad way to store passwords?	Anyone who gets the key can recover every password; a hash is one-way.	CSD217 passwords
+Which bcrypt function checks a login password against a stored hash?	bcrypt.compare(plainPassword, user.passwordHash)	CSD217 bcrypt
+In the coat check analogy, what does the ticket represent?	The session cookie: a random ID that points to the user's session on the server.	CSD217 cookies sessions
+How are cookies and JWTs sent to the server differently?	Cookies are sent automatically by the browser; JWTs are sent manually by client code, usually in the Authorization header.	CSD217 cookies jwt
+What does the httpOnly cookie flag do?	Hides the cookie from JavaScript (document.cookie), protecting it from XSS theft.	CSD217 cookies security
+Does httpOnly protect against CSRF?	No. It only hides the cookie value; the browser still sends the cookie automatically.	CSD217 cookies csrf
+What does the secure cookie flag do?	The cookie is only sent over HTTPS, protecting it from network sniffing and downgrade attacks.	CSD217 cookies security
+What does SameSite=Strict do?	Sends the cookie only on requests from the same site; strongest CSRF protection but can break third-party widgets.	CSD217 cookies samesite
+What does SameSite=Lax do?	Sends the cookie on top-level navigations (clicking a link) but not on sub-resource requests.	CSD217 cookies samesite
+What does SameSite=None require, and when is it used?	It must also be Secure; used for cross-origin APIs or social logins.	CSD217 cookies samesite
+What do the claims sub and expiresIn mean in jwt.sign({ sub: user.id }, secret, { expiresIn: '1h' })?	sub is the subject (user ID); expiresIn makes the token invalid after 1 hour.	CSD217 jwt
+Why is JWT authentication called stateless?	The server stores nothing about the login; all needed data is in the signed token.	CSD217 jwt
+What is the difference between HTTP 401 and 403?	401: not authenticated (unknown user). 403: authenticated but not allowed.	CSD217 authorization http
+What is a JWT scope such as 'write:orders'?	A fine-grained permission claim inside the token, checked per route (e.g. with requireScope).	CSD217 jwt scopes
+Why are JWT access tokens kept short-lived?	So a stolen token stops working soon.	CSD217 jwt refresh-token
+What does a refresh token do, and where should it be stored?	It gets a new access token without re-entering credentials; store it in a secure HttpOnly cookie or a database.	CSD217 refresh-token
+What is CSRF?	Cross-Site Request Forgery: an attacker tricks a victim's browser into sending an authenticated request using the victim's cookies.	CSD217 csrf
+Why are JWTs in the Authorization header not vulnerable to CSRF?	The browser does not send that header automatically, so a malicious site cannot attach it.	CSD217 csrf jwt
+Where should a JWT be stored if the site might be vulnerable to XSS?	In an HttpOnly cookie or in memory, never in localStorage.	CSD217 xss jwt
+What two properties must a password reset token have?	Short-lived and single-use.	CSD217 password-reset
+How does verifyResetToken make the token single-use?	It deletes the token from resetTokens right after verifying it.	CSD217 password-reset
+What should be logged for authentication auditing?	Every login, logout, failed attempt and token issuance, with timestamp, user ID, IP address and user agent.	CSD217 auditing
+How can a compromised JWT be invalidated before it expires?	Keep a blacklist of revoked JWT IDs (jti) and check it on every request.	CSD217 jwt revocation
+What do session cookies need in order to scale across several servers?	A shared session store (Redis, database) or sticky sessions.	CSD217 scaling sessions
