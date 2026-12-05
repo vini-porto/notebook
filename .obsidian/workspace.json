@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 7 - JPA and Hibernate.md",
+                "file": "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 8 - Spring Boot and Spring MVC.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Week 7 - JPA and Hibernate"
+              "title": "Week 8 - Spring Boot and Spring MVC"
             }
           }
         ]
@@ -199,8 +199,9 @@
       "obsidian-to-anki-plugin:Obsidian_to_Anki - Scan Vault": false
     }
   },
-  "active": "315c83aaff31e835",
+  "active": "846290849b28a7dc",
   "lastOpenFiles": [
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 7 - JPA and Hibernate.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/spring-boot-spring-mvc-flashcards.txt",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/spring-boot-spring-mvc-flashcards.txt.tmp.25976.07715570c5bf",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 8 - Spring Boot and Spring MVC.md",
@@ -227,7 +228,6 @@
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 5 - The Repository Pattern.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/jdbc-flashcards.txt",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Flashcards/jdbc-flashcards.txt.tmp.11436.2c5f534b7043",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 6 - JDBC.md.tmp.11436.7dc53af1c238",
     "Sault College/W26/Winter 2026/Emerging Technology - CSD125/1 - Agentic AI & TuringBots.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Lectures/Week 4 - Testing and Dependency Injection.md",
     "Sault College/F26/CSD318 - PROJECT MANAGEMENT/lectures/Week 6 - Vendors, RFPs, Estimating & Budgeting.md",
