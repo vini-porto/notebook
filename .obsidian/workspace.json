@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md",
+                "file": "Life/People that I know from/Church.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - Repository Pattern"
+              "title": "Church"
             }
           }
         ]
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 269.765625,
-    "collapsed": true
+    "width": 269.765625
   },
   "right": {
     "id": "25633665bbc170a3",
@@ -202,6 +201,9 @@
   },
   "active": "846290849b28a7dc",
   "lastOpenFiles": [
+    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md",
+    "Life/People that I know from/Church.md",
+    "Life/People that I know from/Delta.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/00 - Start Here.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/99 - Memorize Sheet.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/99 - Memorize Sheet.md.tmp.10808.ee58ec84c3a5",
@@ -220,7 +222,6 @@
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/03 - JPA and Hibernate.md.tmp.10808.9c6f31463bef",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/02 - JDBC.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/02 - JDBC.md.tmp.10808.9e174f7316dc",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md.tmp.10808.d6046a6d4e6b",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/00 - Start Here.md.tmp.10808.2920f8ade521",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Course Plan - CSD214.md",
@@ -236,8 +237,6 @@
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 8 - Reactive Programming with Lit HTML and React.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 5 - How Web Apps Communicate.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 4 - Promises and Async Await.md",
-    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Course Plan - CSD217.md",
-    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 2 - JavaScript Events.md",
     "Pasted image 20260809235031.png",
     "Pasted image 20260809234334.png",
     "Pasted image 20260809234258.png",
