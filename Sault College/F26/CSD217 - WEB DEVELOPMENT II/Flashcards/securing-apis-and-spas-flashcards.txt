@@ -1,0 +1,59 @@
+#separator:tab
+#html:false
+#tags column:3
+Why must an API check every request as if it came from curl?	Its clients include everyone: the UI is just one client, and anyone can send any method, headers and body with DevTools, curl or a script.	CSD217 api-security trust-boundary
+Name two ways to bypass a web UI using only DevTools.	Network tab: right-click a request and "Copy as fetch/cURL", then edit and resend. Console: call fetch() directly with the page's cookies.	CSD217 api-security trust-boundary
+Why are a hidden admin panel and a disabled button not security?	They only change the page (UX). The endpoints behind them still accept requests sent directly.	CSD217 api-security trust-boundary
+Where should an API key live if the browser needs to use a secret API?	On the server in .env (never committed), with the browser calling your server as a proxy.	CSD217 api-security secrets
+What is mass assignment?	Binding raw request data straight onto a model, so the client can set any property it names (role, ownerId, price...).	CSD217 api-security mass-assignment
+What is excessive data exposure?	The API sends more properties than the client needs (e.g. salt, passwordHash). The UI may hide them, but the Network tab shows everything.	CSD217 api-security data-exposure
+In Zod, what does z.strictObject do with an unknown property like "role"?	Rejects the input, so the API responds 400.	CSD217 api-security zod
+In Zod, what does z.object do with an unknown property?	Silently strips it. Useful for lenient input and for output schemas.	CSD217 api-security zod
+Why is an output schema (DTO/serializer) safer than deleting sensitive fields by hand?	It is an allowlist: a field added later (e.g. ssn) still can't leak because only listed fields pass through.	CSD217 api-security zod
+What does the validateBody middleware do in the lecture?	Runs safeParse on req.body, responds 400 on failure, and replaces req.body with the parsed data.	CSD217 api-security zod
+What question does function-level authorization answer?	May this kind of user (role) call this endpoint? Example: requireRole('admin').	CSD217 api-security authorization
+What question does object-level authorization answer?	May this user touch this specific object? Missing it is IDOR.	CSD217 api-security authorization idor
+What is the difference between 401 and 403?	401: we don't know who you are (not authenticated). 403: we know you, but you're not allowed.	CSD217 api-security http-status
+Why does the Notes API return 404 instead of 403 when a user can't read a note?	A 403 would confirm that the note exists.	CSD217 api-security authorization
+What three parts make up an origin?	Scheme + host + port.	CSD217 api-security cors same-origin
+Under the Same-Origin Policy, what may a page do with other origins, and what may it not do?	It may send requests anywhere (forms, img, fetch) but may only read responses from its own origin.	CSD217 api-security same-origin
+Why are http://localhost:3000 and http://localhost:4000 the same site but different origins?	A site ignores the port; an origin includes it.	CSD217 api-security same-origin samesite
+What does CORS let a server do?	Say which other origins may read its responses, using Access-Control-Allow-* headers.	CSD217 api-security cors
+Who enforces CORS?	The browser. curl, Postman and other servers ignore it.	CSD217 api-security cors
+Which cross-origin requests trigger a preflight?	JSON bodies, PATCH/DELETE and custom headers. Simple GET and form POST go straight out.	CSD217 api-security cors preflight
+What HTTP method does a CORS preflight use?	OPTIONS	CSD217 api-security cors preflight
+Why is cors({ origin: true, credentials: true }) dangerous?	It reflects any origin back with cookies allowed, so any page the user visits can call the API as them and read the result.	CSD217 api-security cors
+Why do people reflect the Origin header instead of using * ?	Browsers refuse Access-Control-Allow-Origin: * together with credentials.	CSD217 api-security cors
+What is the safe way to configure CORS?	An explicit origin allowlist (or serve the front end and API from one origin and need no CORS).	CSD217 api-security cors
+Does CORS stop a cross-site simple POST from running on the server?	No. The request still runs; CORS only hides the response. CSRF defences are still needed.	CSD217 api-security cors csrf
+What does a session cookie contain?	A meaningless random id that the server looks up in its session store.	CSD217 api-security sessions
+What are the three parts of a JWT?	header.payload.signature, each base64url-encoded.	CSD217 api-security jwt
+What do the JWT claims sub, iat and exp mean?	sub: subject (user id), iat: issued at, exp: expires.	CSD217 api-security jwt
+Can anyone read a JWT payload without the secret?	Yes. JWTs are signed, not encrypted; the payload is only base64url-encoded.	CSD217 api-security jwt
+What does a JWT signature protect against?	Changes: editing even one byte makes verification fail.	CSD217 api-security jwt
+Why should the server pin the algorithms list when verifying a JWT?	So the server, not the token, chooses the algorithm. Some libraries have accepted "alg": "none".	CSD217 api-security jwt jose
+What is the main risk of storing a JWT in localStorage?	Page JavaScript can read it, so an XSS payload can steal the token.	CSD217 api-security jwt token-storage xss
+What risk does an HttpOnly cookie add, and how is it handled?	CSRF, because it is sent automatically. Handle it with SameSite (plus CSRF tokens).	CSD217 api-security token-storage csrf
+What does "HttpOnly stops theft, not abuse" mean?	XSS can't read the token, but a script running in the page can still call the API as the user.	CSD217 api-security token-storage xss
+What is the JWT revocation problem?	The server keeps no record of tokens, so logout can't invalidate one; a stolen token works until exp.	CSD217 api-security jwt
+How do short access tokens plus refresh tokens make logout work?	The refresh token is kept in a server store; logout deletes it so no new access tokens can be issued.	CSD217 api-security refresh-tokens
+What is refresh token rotation, and what does reuse of an old token mean?	Every refresh replaces the refresh token. If an old one comes back, it was stolen: revoke the whole chain.	CSD217 api-security refresh-tokens
+Why are refresh tokens not an XSS fix?	A payload running in the page can call /api/refresh too.	CSD217 api-security refresh-tokens xss
+For your own SPA plus your own API, which is usually simpler: sessions or JWTs?	Sessions. JWTs are most useful between services.	CSD217 api-security sessions jwt
+What is the difference between OAuth 2.0 and OpenID Connect?	OAuth 2.0 is delegated authorization (access token with scopes). OIDC adds authentication: an ID token saying who logged in.	CSD217 api-security oauth oidc
+In the OAuth authorization code flow, why is the code safe to send through the browser?	It is short-lived and useless without the client secret, which only the server has (back channel).	CSD217 api-security oauth
+What does the OAuth state parameter prevent?	Login CSRF: it proves this browser started the login, so an attacker can't send you to the callback with their code.	CSD217 api-security oauth csrf
+What is PKCE for?	A one-time secret for OAuth apps that can't keep a client secret (SPAs, mobile).	CSD217 api-security oauth pkce
+Which OAuth value is public and which must stay on the server?	Client ID is public (goes in the redirect URL). Client secret is server-only, in .env.	CSD217 api-security oauth
+What is defence in depth?	Assume one layer will fail and add others that can still stop the attack.	CSD217 api-security defence-in-depth
+What are the escape hatches for raw HTML in Lit and React?	Lit: unsafeHTML(). React: dangerouslySetInnerHTML.	CSD217 api-security xss lit react
+Why didn't input validation stop Bob's XSS note?	The payload was a valid string. XSS must be handled when outputting (escaping, sanitizing, CSP).	CSD217 api-security xss
+How does a CSP with a script nonce stop the img onerror XSS note?	Only scripts carrying the per-response nonce run; inline handlers like onerror="..." are blocked.	CSD217 api-security csp
+What HTTP status does express-rate-limit return when the limit is hit?	429 Too Many Requests	CSD217 api-security rate-limit
+What two problems do rate limits and body size limits address?	Password guessing and resource exhaustion.	CSD217 api-security rate-limit
+How does Express recognise an error-handling middleware?	It has four parameters: (err, req, res, next).	CSD217 api-security express errors
+Why shouldn't an API send stack traces to clients?	They reveal file paths, libraries and versions that help attackers.	CSD217 api-security errors
+Why commit package-lock.json?	So every install gets the same dependency versions.	CSD217 api-security dependencies
+What is a typosquat?	A malicious package named like a popular one (expresss, lodahs).	CSD217 api-security dependencies
+Which OWASP API risk (2023) covers both mass assignment and excessive data exposure?	API3: Broken Object Property Level Authorization.	CSD217 api-security owasp
+Which OWASP API risk (2023) is IDOR?	API1: Broken Object Level Authorization.	CSD217 api-security owasp
