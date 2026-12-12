@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 269.765625,
-    "collapsed": true
+    "width": 269.765625
   },
   "right": {
     "id": "25633665bbc170a3",
@@ -202,8 +201,9 @@
   },
   "active": "846290849b28a7dc",
   "lastOpenFiles": [
-    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 4 - Promises and Async Await.md",
+    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 6 - Data Modelling, REST API Design, and Joi Validation.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 5 - How Web Apps Communicate.md",
+    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 4 - Promises and Async Await.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Final Exam - Caderno de Consulta.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Final Exam - Caderno de Consulta.md.tmp.35872.1f2c68b3657c",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/JavaScript.md",
@@ -233,7 +233,6 @@
     "Life/People that I know from/Church.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md",
     "Life/People that I know from/Delta.md",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/00 - Start Here.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/99 - Memorize Sheet.md.tmp.10808.ee58ec84c3a5",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/Lab 6 - Spring MVC Web App.md.tmp.10808.51d6f28b9912",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/Lab 5 - JPA and Hibernate.md.tmp.10808.09b177f160e2",
