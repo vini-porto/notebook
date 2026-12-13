@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 5 - How Web Apps Communicate.md",
+                "file": "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 3 - Analyzing Existing Databases.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Week 5 - How Web Apps Communicate"
+              "title": "Week 3 - Analyzing Existing Databases"
             }
           }
         ]
@@ -201,8 +201,14 @@
   },
   "active": "846290849b28a7dc",
   "lastOpenFiles": [
-    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 6 - Data Modelling, REST API Design, and Joi Validation.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 2 - The Database Mission.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 1 - Introduction to Database Design.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 7 - Process Review and Extra Notes.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 6 - Business Rules and Views.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 8 - Physical Database Design.md",
+    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 9 - Normalization.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 5 - How Web Apps Communicate.md",
+    "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 6 - Data Modelling, REST API Design, and Joi Validation.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 4 - Promises and Async Await.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Final Exam - Caderno de Consulta.md",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Final Exam - Caderno de Consulta.md.tmp.35872.1f2c68b3657c",
@@ -217,8 +223,6 @@
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Flashcards/securing-apis-and-spas-flashcards.txt.tmp.50026.f06e9aa2730d",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 12 - Securing APIs and SPAs.md.tmp.50026.aca5e20fed0b",
     "Sault College/F26/CSD217 - WEB DEVELOPMENT II/Lectures/Week 8 - Reactive Programming with Lit HTML and React.md",
-    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 9 - Normalization.md",
-    "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 1 - Introduction to Database Design.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 10 - NoSQL Database Design.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 11 - Analytical Database Design.md",
     "Sault College/F26/CSD216 - DATABASES II/Lectures/Week 11 - Analytical Database Design.md.tmp.17590.aa3ba6848ac4",
@@ -229,10 +233,6 @@
     "Sault College/F26/GEN100 - GLOBAL CITIZENSHIP/GEN100 - Week 05 - A World of Media.md",
     "Sault College/F26/GEN100 - GLOBAL CITIZENSHIP/GEN100 - Week 04 - Converging Currents of Globalization.md",
     "Sault College/F26/GEN100 - GLOBAL CITIZENSHIP/GEN100 - Week 03 - Social Problems and Social Change.md",
-    "Sault College/F26/GEN100 - GLOBAL CITIZENSHIP/GEN100 - Week 01 - Canadian and Global Citizenship.md",
-    "Life/People that I know from/Church.md",
-    "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/01 - Repository Pattern.md",
-    "Life/People that I know from/Delta.md",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/99 - Memorize Sheet.md.tmp.10808.ee58ec84c3a5",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/Lab 6 - Spring MVC Web App.md.tmp.10808.51d6f28b9912",
     "Sault College/F26/CSD214 - PROGRAMMING CONCEPTS II/Test 2 Review/Lab 5 - JPA and Hibernate.md.tmp.10808.09b177f160e2",
